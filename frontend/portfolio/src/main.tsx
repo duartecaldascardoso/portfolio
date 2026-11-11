@@ -10,6 +10,7 @@ import BlogPage from './pages/BlogPage';
 import ProjectsPage from './pages/ProjectsPage';
 import AboutPage from './pages/AboutPage';
 import LearningPage from './pages/LearningPage';
+import SpeakingPage from './pages/SpeakingPage';
 import { workWithMeId, workWithMePath } from './content/workWithMe';
 
 // Posts load the Markdown and code-highlighting libraries, so they are fetched only when a post is opened.
@@ -41,6 +42,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<Suspense fallback={null}><PostPage /></Suspense>} />
               <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/speaking" element={<SpeakingPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/learning" element={<LearningPage />} />
               <Route path={workWithMePath} element={<Navigate to={{ pathname: '/', hash: workWithMeId }} replace />} />

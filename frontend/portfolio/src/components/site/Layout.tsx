@@ -9,6 +9,7 @@ import { links } from '../../data/site';
 const nav = [
     { label: 'Blog', to: '/blog' },
     { label: 'Projects', to: '/projects' },
+    { label: 'Speaking', to: '/speaking' },
     { label: 'About', to: '/about' },
     { label: 'Learning', to: '/learning' },
 ];
