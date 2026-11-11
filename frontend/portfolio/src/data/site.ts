@@ -44,6 +44,17 @@ export const projects: Project[] = [
         featured: true,
     },
     {
+        name: 'caldas-stack',
+        year: '2026',
+        summary: 'My development environment for agentic work, built on Herdr.',
+        description:
+            'The development environment I use to run a whole project lifecycle with agents, built as Herdr mods and following pstack’s engineering playbooks. Every project has a plain-text kanban board in markdown that agents can read and change: starting a card makes a worktree and a branch and hands the card to an agent, which works through the matching playbook (bug fix, feature, refactor and more) and reports its steps back on the card. A native port of snappy-diff reviews the result like a GitHub pull request and sends the comments back to the agent, and cards move to Review and Ship as their pull requests open and merge.',
+        stack: ['JavaScript', 'Herdr', 'Claude Code', 'pstack', 'Markdown'],
+        href: 'https://github.com/duartecaldascardoso/caldas-stack',
+        image: asset('images/caldas-stack.jpg'),
+        featured: true,
+    },
+    {
         name: 'snappy-diff',
         year: '2026',
         summary: 'An insanely fast side-by-side diff viewer.',
@@ -80,6 +91,13 @@ export type Paper = { title: string; venue: string; date: string; note?: string;
 
 export const papers: Paper[] = [
     {
+        title: 'Product Validation Accelerator Engine',
+        venue: 'IEEE ISSRE 2026 (ReSAISE)',
+        date: 'Oct 2026',
+        note: 'First author',
+        href: 'https://resaise.github.io/2026/html/program.html',
+    },
+    {
         title: 'Simplifying Complex Insurance Product Management with AI',
         venue: 'SEI 2025',
         date: 'Nov 2025',
@@ -91,6 +109,29 @@ export const papers: Paper[] = [
         venue: 'SEI 2025',
         date: 'Nov 2025',
         href: 'https://sei.dei.isep.ipp.pt/wp-content/uploads/2026/01/SEI25-LdA.pdf',
+    },
+];
+
+export type Talk = { title: string; event: string; place: string; date: string; summary: string; href?: string };
+
+export const talks: Talk[] = [
+    {
+        title: 'Before the Agent: Observability for document pipelines',
+        event: 'Porto Tech Hub Conference 2026',
+        place: 'Alfândega do Porto',
+        date: 'Nov 2026',
+        summary:
+            'The pipeline that loads, reads and embeds documents, where the failures are quiet: a scanned page that loads no text, white text a person can’t see but a model can, an IBAN that ends up in a vector store. None of them raise an error, and all of them change the answer.',
+        href: 'https://portotechhub.com/conference-2026/schedule/',
+    },
+    {
+        title: 'Product Validation Accelerator Engine',
+        event: 'ReSAISE at IEEE ISSRE 2026',
+        place: 'Limassol, Cyprus',
+        date: 'Oct 2026',
+        summary:
+            'Presenting the paper from my Master’s thesis at FEUP, which combines generative AI with deterministic test-generation techniques to validate insurance product configurations, generating targeted tests at scale.',
+        href: 'https://resaise.github.io/2026/html/program.html',
     },
 ];
 
@@ -151,6 +192,7 @@ export const work: TimelineEntry[] = [
         details: [
             'AI consultant for Euronext, designing, developing and deploying cloud-native AI solutions on AWS and Azure that automate operational workflows.',
             'Main developer of FreeFloat, a Dataiku-integrated browser agent (Strands, AWS) automating free float review across 614 companies, targeting about 120 person-days saved a year across four review cycles.',
+            'Built a self-healing pipeline that periodically re-evaluates the agents against analyst feedback and corrects regressions.',
         ],
     },
     {
@@ -184,7 +226,7 @@ export const education: TimelineEntry[] = [
         title: 'MSc in Software Engineering',
         place: 'FEUP',
         period: 'Sep 2024 – Jul 2026',
-        details: ['Final grade 18/20. Thesis, Product Validation Accelerator Engine, defended with 19/20.'],
+        details: ['Final grade 18.4/20. Thesis, Product Validation Accelerator Engine, defended with 19/20 and published as a first-author paper at ReSAISE, IEEE ISSRE 2026, where I presented it in Limassol.'],
     },
     {
         title: 'BSc in Informatics and Computing Engineering',
@@ -200,7 +242,7 @@ export type Hobby = { title: string; detail: string; period: string; image: stri
 export const outsideWork: Hobby[] = [
     {
         title: 'Running and triathlon',
-        detail: 'Ran the Porto Half Marathon on 13 September 2026, and training for the Porto Marathon and Ironman 70.3 Vilamoura.',
+        detail: 'Ran the Porto Half Marathon in September 2026 and the Porto Marathon, and training for Ironman 70.3 Vilamoura.',
         period: '2026 – now',
         image: asset('images/running.jpg'),
         imagePosition: 'center 12%',
