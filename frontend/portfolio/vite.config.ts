@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { workWithMeFallbackCss, workWithMeFallbackHtml } from './src/content/workWithMeHtml.ts'
+import { staticPages } from './vite.static-pages.ts'
 
 // The site is served from https://<user>.github.io/<repo>/. The deploy workflow passes the
 // repository name in BASE_PATH, so renaming the repository moves the site with it.
@@ -27,5 +28,5 @@ function workWithMeHtml(): Plugin {
 
 export default defineConfig({
   base: base.endsWith('/') ? base : `${base}/`,
-  plugins: [react(), workWithMeHtml()],
+  plugins: [react(), workWithMeHtml(), staticPages()],
 })
