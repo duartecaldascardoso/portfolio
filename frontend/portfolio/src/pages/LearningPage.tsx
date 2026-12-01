@@ -1,6 +1,6 @@
 import { Box, Flex, Image, Link, Stack, Text } from '@chakra-ui/react';
 import { PageHeader, Section } from '../components/site/Section';
-import { books, courses, links } from '../data/site';
+import { books, certificationInProgress, courses, links } from '../data/site';
 import { useState } from 'react';
 import { useTitle } from '../lib/useTitle';
 import { siAnthropic, siDatabricks, siDatacamp, siLangchain, type SimpleIcon } from 'simple-icons';
@@ -80,6 +80,7 @@ export default function LearningPage() {
             <Stack gap={{ base: 10, md: 14 }}>
                 <Section title="Courses" more={{ label: 'Certificates', to: links.certifications }}>
                     <Stack gap={4}>
+                        <Text color="fg.muted">In progress: {certificationInProgress}.</Text>
                         {courses.map((course) => (
                             <Flex key={course.title} gap={{ base: 1, sm: 6 }} direction={{ base: 'column', sm: 'row' }}>
                                 <Text fontSize="sm" color="fg.muted" w={{ sm: '84px' }} flexShrink={0} pt={{ sm: '2px' }}>

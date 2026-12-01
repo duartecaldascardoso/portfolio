@@ -74,9 +74,11 @@ export default function ProjectsPage() {
                                         Website ↗
                                     </Link>
                                 )}
-                                <Link href={project.href} target="_blank" rel="noopener noreferrer" color="fg" _hover={{ color: 'fg.muted' }}>
-                                    GitHub ↗
-                                </Link>
+                                {project.href && (
+                                    <Link href={project.href} target="_blank" rel="noopener noreferrer" color="fg" _hover={{ color: 'fg.muted' }}>
+                                        GitHub ↗
+                                    </Link>
+                                )}
                             </HStack>
                         </Flex>
                     </Box>

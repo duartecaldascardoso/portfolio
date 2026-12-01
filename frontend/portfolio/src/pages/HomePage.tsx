@@ -49,7 +49,12 @@ export default function HomePage() {
                         <Link href="https://github.com/complydoc/complydoc" {...external} color="fg" textDecoration="underline" textDecorationColor="border.emphasized" _hover={{ textDecorationColor: 'fg' }}>
                             complydoc
                         </Link>
-                        . I write about making LLMs practical, measurable and affordable.
+                        {' '}and of{' '}
+                        <Link href="https://veil.complydoc.io/" {...external} color="fg" textDecoration="underline" textDecorationColor="border.emphasized" _hover={{ textDecorationColor: 'fg' }}>
+                            Veil
+                        </Link>
+                        , a family of models that mask personal data in documents. I write about making LLMs practical,
+                        measurable and affordable.
                     </Text>
                 </Stack>
 
