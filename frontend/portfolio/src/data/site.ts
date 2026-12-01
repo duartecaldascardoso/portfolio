@@ -16,7 +16,8 @@ export type Project = {
     summary: string;
     description: string;
     stack: string[];
-    href: string;
+    // The GitHub repository; left out for projects whose code is not public.
+    href?: string;
     website?: string;
     package?: string;
     icon?: string;
@@ -33,14 +34,25 @@ export const projects: Project[] = [
         year: '2026',
         summary: 'Checks documents before they reach an LLM.',
         description:
-            'Open-source observability for document ingestion pipelines, published on PyPI. It traces every loading, splitting and embedding step with timing, token counts and cost, and puts each loader’s reading side by side with the source page, a diff for extracted documents, so you can see lost headings, broken tables or dropped lines and pick the loader that fits your documents. complydoc check adds YAML policies and a GitHub Action that gate ingestion in CI, flagging personal and financial identifiers, hidden text and prompt-injection passages, masked until reviewed. It runs fully locally, with outbound network blocked by default, and works with LangChain, LlamaIndex, Unstructured, Docling, LlamaParse and Azure Document Intelligence.',
-        stack: ['Python', 'CLI', 'GitHub Actions', 'LangChain', 'LlamaIndex', 'Docling'],
+            'Open-source observability for document ingestion pipelines, published on PyPI. It traces every loading, splitting and embedding step with timing, token counts and cost, and puts each loader’s reading side by side with the source page, a diff for extracted documents, so you can see lost headings, broken tables or dropped lines and pick the loader that fits your documents. complydoc check adds YAML policies and a GitHub Action that gate ingestion in CI, flagging personal and financial identifiers, hidden text and prompt-injection passages, masked until reviewed. It runs fully locally, with outbound network blocked by default, and compares 9+ parsers, including LangChain, LlamaIndex, Unstructured, Haystack, Docling, LlamaParse, Marker and Azure Document Intelligence, with per-document evals of the facts every reading must keep. Its local-first MCP server, listed in the MCP Registry and packaged for Claude Desktop, Claude Code, VS Code and Cursor, opens documents with checksum-validated personal and financial identifiers masked and hidden prompt-injection text removed.',
+        stack: ['Python', 'CLI', 'MCP', 'GitHub Actions', 'LangChain', 'LlamaIndex', 'Docling'],
         href: 'https://github.com/complydoc/complydoc',
         website: 'https://complydoc.github.io/complydoc/',
         package: 'https://pypi.org/project/complydoc/',
         icon: asset('config/projects/complydoc.svg'),
         image: asset('images/complydoc-traces-light.webp'),
         imageDark: asset('images/complydoc-traces-dark.webp'),
+        featured: true,
+    },
+    {
+        name: 'Veil',
+        year: '2026',
+        summary: 'Models that mask personal data in documents.',
+        description:
+            'A family of PII NER models that mask personal data in documents served through the complydoc MCP server. Veil 1 Mini (280M parameters) runs offline on a laptop CPU and reaches 84.6 F1 on unseen documents versus 78.3 for GLiNER-PII, with 3.4% wrong flags versus 15.2%. Veil is still in training, and teams can ask for early access.',
+        stack: ['NER', 'PII masking', 'MCP'],
+        website: 'https://veil.complydoc.io/',
+        image: asset('images/veil.jpg'),
         featured: true,
     },
     {
@@ -70,7 +82,7 @@ export const projects: Project[] = [
         year: '2025',
         summary: 'A swarm of agents that explains scientific articles.',
         description:
-            'Uses LangGraph’s Swarm architecture to hand each question about an article to a specialised agent, answering with analogies, code samples and summaries. Supports hosted and local models. Featured as an example project by LangChain.',
+            'Uses LangGraph’s Swarm architecture to hand each question about an article to a specialised agent, answering with analogies, code samples and summaries. Supports hosted and local models. Featured twice by LangChain on their LinkedIn.',
         stack: ['LangGraph', 'Multi-agent', 'Python', 'Streamlit'],
         href: 'https://github.com/duartecaldascardoso/article-explainer',
         featured: true,
@@ -137,6 +149,8 @@ export const talks: Talk[] = [
 
 export type Course = { title: string; provider: string; date: string };
 
+export const certificationInProgress = 'AWS GenAI Professional certification';
+
 export const courses: Course[] = [
     { title: 'Natural Language Processing (NLP) in Python', provider: 'DataCamp', date: 'Aug 2026' },
     { title: 'Natural Language Processing with spaCy', provider: 'DataCamp', date: 'Aug 2026' },
@@ -191,7 +205,7 @@ export const work: TimelineEntry[] = [
         period: 'Jul 2026 – now',
         details: [
             'AI consultant for Euronext, designing, developing and deploying cloud-native AI solutions on AWS and Azure that automate operational workflows.',
-            'Main developer of FreeFloat, a Dataiku-integrated browser agent (Strands, AWS) automating free float review across 614 companies, targeting about 120 person-days saved a year across four review cycles.',
+            'Main developer of a browser agent for Euronext, using Strands and AWS to automate analyst review workflows across 633 companies, targeting about 120 person-days saved a year across four review cycles.',
             'Built a self-healing pipeline that periodically re-evaluates the agents against analyst feedback and corrects regressions.',
         ],
     },
@@ -202,9 +216,10 @@ export const work: TimelineEntry[] = [
         details: [
             'Built the company’s official Document Intelligence tool on an Agentic RAG architecture, serving about 90 users company-wide since launch.',
             'Designed and developed Configure:it, a multi-agent Product Machine module that turns documents into product configurations and answers natural language questions about them.',
+            'Built per-document evaluations for extraction and structured agent output, using text-similarity and content checks, accuracy baselines and regression tests on every change.',
             'Owned the whole validation engine of Product Machine, managing an intern and delivering a production-ready implementation.',
             'Built one of its components as my in-house Master’s thesis, the Product Validation Accelerator Engine, which combines LLM agents with combinatorial testing to turn a plain-language request into a complete test suite, cutting insurance product validation from about six months of manual client work to a handful of automated requests.',
-            'Worked alongside two Master’s thesis students as their buddy at work, on LLM-based extraction of insurance product characteristics and natural-language exploration of product models, leading to two co-authored papers at SEI 2025.',
+            'Worked alongside two Master’s thesis students as their buddy at work, on LLM-based extraction of insurance product characteristics and natural-language exploration of product models, leading to two co-authored papers at SEI 2025, one awarded Best Paper.',
         ],
     },
     {
@@ -267,7 +282,7 @@ export const outsideWork: Hobby[] = [
     },
     {
         title: 'Volleyball',
-        detail: 'Porto regional team and the national beach volleyball team.',
+        detail: 'Porto regional team and the national beach volleyball team. Under-16 national vice-champion in beach volleyball.',
         period: '2008 – 2019',
         image: asset('images/volleyball.jpg'),
     },
