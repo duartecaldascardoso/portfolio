@@ -1,11 +1,11 @@
 import { Box, Flex, HStack, Image, Link, Stack, Text } from '@chakra-ui/react';
 import { Link as RouterLink } from 'react-router-dom';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { LuFileText, LuMail } from 'react-icons/lu';
+import { LuFileText } from 'react-icons/lu';
 import { PostList } from '../components/site/PostList';
 import { Section } from '../components/site/Section';
 import { links, profileImage, projectId, projects } from '../data/site';
-import { workWithMe, workWithMeId, workWithMeMailto } from '../content/workWithMe';
+import { workWithMe, workWithMeId, workWithMeUrl } from '../content/workWithMe';
 import { posts } from '../lib/blog';
 import { useTitle } from '../lib/useTitle';
 
@@ -57,7 +57,6 @@ export default function HomePage() {
                     {[
                         { label: 'GitHub', href: links.github, icon: FaGithub },
                         { label: 'LinkedIn', href: links.linkedin, icon: FaLinkedin },
-                        { label: 'Email', href: links.email, icon: LuMail },
                         { label: 'CV', href: links.cv, icon: LuFileText },
                     ].map((item) => (
                         <Link
@@ -110,7 +109,7 @@ export default function HomePage() {
                 <Stack gap={3}>
                     <Text color="fg.muted" lineHeight="1.7">{workWithMe.body}</Text>
                     <Link
-                        href={workWithMeMailto}
+                        href={workWithMeUrl}
                         display="inline-flex"
                         alignItems="center"
                         gap={1.5}
@@ -121,7 +120,7 @@ export default function HomePage() {
                         textDecorationColor="border.emphasized"
                         _hover={{ textDecorationColor: 'fg' }}
                     >
-                        <LuMail size={15} aria-hidden />
+                        <FaLinkedin size={15} aria-hidden />
                         {workWithMe.ctaLabel}
                     </Link>
                 </Stack>
