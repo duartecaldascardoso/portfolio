@@ -3,7 +3,6 @@ const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 export const links = {
     github: 'https://github.com/duartecaldascardoso',
     linkedin: 'https://www.linkedin.com/in/duartecardoso/',
-    email: 'mailto:126091251+duartecaldascardoso@users.noreply.github.com',
     cv: asset('Duarte_Cardoso_CV.pdf'),
     certifications: 'https://www.linkedin.com/in/duartecardoso/details/certifications/',
 };

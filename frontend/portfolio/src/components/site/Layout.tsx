@@ -81,7 +81,6 @@ export const Layout = () => {
                     <HStack gap={5}>
                         <Link href={links.github} target="_blank" rel="noopener noreferrer" color="fg.muted" _hover={{ color: 'fg' }}>GitHub</Link>
                         <Link href={links.linkedin} target="_blank" rel="noopener noreferrer" color="fg.muted" _hover={{ color: 'fg' }}>LinkedIn</Link>
-                        <Link href={links.email} color="fg.muted" _hover={{ color: 'fg' }}>Email</Link>
                     </HStack>
                 </Flex>
             </Container>

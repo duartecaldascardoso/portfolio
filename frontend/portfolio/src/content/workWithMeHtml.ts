@@ -1,4 +1,4 @@
-import { workWithMe, workWithMeMailto } from './workWithMe.ts';
+import { workWithMe, workWithMeUrl } from './workWithMe.ts';
 
 const escapeHtml = (value: string) =>
     value.replace(/[&<>"']/g, (char) => {
@@ -21,7 +21,7 @@ const escapeHtml = (value: string) =>
 export const workWithMeFallbackHtml = `<article id="work-with-me-fallback">
     <h1>${escapeHtml(workWithMe.title)}</h1>
     <p>${escapeHtml(workWithMe.body)}</p>
-    <p><a href="${escapeHtml(workWithMeMailto)}">${escapeHtml(workWithMe.ctaLabel)}</a></p>
+    <p><a href="${escapeHtml(workWithMeUrl)}">${escapeHtml(workWithMe.ctaLabel)}</a></p>
   </article>`;
 
 export const workWithMeFallbackCss = `html.js #work-with-me-fallback { display: none; }
